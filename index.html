@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>I Miss You</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(180deg, #ff9fbd, #ffd8e6);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      font-family: "Comic Sans MS", "Trebuchet MS", cursive;
+    }
+
+    .phone {
+      width: 100vw;
+      height: 100vh;
+      max-width: 430px;
+      max-height: 932px;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(180deg, #ffe1ec, #fff8fb);
+    }
+
+    .slide {
+      display: none;
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      padding: 22px 18px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .slide.active {
+      display: block;
+      animation: slideIn 0.7s ease;
+    }
+
+    .bg-heart,
+    .sparkle {
+      position: absolute;
+      pointer-events: none;
+      opacity: 0.8;
+      animation: floatUp 5s infinite ease-in-out;
+    }
+
+    .bg-heart {
+      color: #ff4f87;
+      font-size: 18px;
+    }
+
+    .sparkle {
+      color: white;
+      font-size: 22px;
+      text-shadow: 0 0 10px white;
+    }
+
+    .bear1 {
+      width: 285px;
+      margin-top: 25px;
+      animation: teddyFloat 3s infinite ease-in-out;
+      filter: drop-shadow(0 15px 18px rgba(201, 56, 105, 0.25));
+    }
+
+    .title {
+      margin: 8px 0 0;
+      font-size: 40px;
+      line-height: 1.05;
+      color: #71172e;
+      text-shadow: 0 3px 0 #ffd1dd;
+      animation: popText 1s ease;
+    }
+
+    .title span {
+      display: block;
+      color: #ff3f82;
+      font-size: 52px;
+    }
+
+    .subtitle {
+      margin-top: 24px;
+      font-size: 21px;
+      line-height: 1.45;
+      color: #1f1115;
+      animation: fadeUp 1.3s ease;
+    }
+
+    .cute-line {
+      margin-top: 14px;
+      color: #ff4f87;
+      font-size: 34px;
+      animation: pulse 1.7s infinite;
+    }
+
+    button {
+      border: none;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .next-btn {
+      margin-top: 26px;
+      width: 260px;
+      padding: 17px 20px;
+      border-radius: 40px;
+      background: linear-gradient(180deg, #ff70a2, #e82f6f);
+      color: white;
+      font-size: 29px;
+      border: 4px solid white;
+      box-shadow: 0 9px 0 #b91d4c, 0 17px 24px rgba(190, 35, 82, 0.35);
+      animation: buttonBounce 1.7s infinite;
+    }
+
+    .heart-box {
+      position: relative;
+      width: 330px;
+      height: 250px;
+      margin: 35px auto 0;
+      animation: heartbeat 1.5s infinite;
+      z-index: 3;
+    }
+
+    .heart-dot {
+      position: absolute;
+      font-size: 21px;
+      color: red;
+      opacity: 0;
+      filter: drop-shadow(0 0 6px white);
+      animation: heartAppear 0.35s forwards;
+    }
+
+    .two-bears {
+      position: absolute;
+      left: 50%;
+      top: 355px;
+      width: 265px;
+      height: 265px;
+      object-fit: cover;
+      object-position: center;
+      transform: translateX(-50%);
+      animation: teddyFloatCenter 3s infinite ease-in-out;
+      filter: drop-shadow(0 15px 18px rgba(201, 56, 105, 0.28));
+      z-index: 5;
+      border-radius: 32px;
+    }
+
+    .love-text {
+      position: absolute;
+      left: 0;
+      top: 630px;
+      width: 100%;
+      font-size: 42px;
+      color: #ff3f82;
+      text-shadow:
+        0 0 7px white,
+        0 0 14px white,
+        0 4px 0 #d8265e;
+      animation: glow 1.4s infinite alternate;
+      z-index: 6;
+    }
+
+    .back-btn {
+      position: absolute;
+      left: 50%;
+      bottom: 35px;
+      transform: translateX(-50%);
+      width: 170px;
+      padding: 10px 18px;
+      border-radius: 35px;
+      background: #fff7fa;
+      color: #d8265e;
+      border: 3px solid #d8265e;
+      font-size: 25px;
+      box-shadow: 0 6px 12px rgba(216, 36, 92, 0.22);
+      z-index: 10;
+    }
+
+    .falling {
+      position: absolute;
+      top: -30px;
+      color: #ff5b91;
+      font-size: 18px;
+      animation: fall linear infinite;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(40px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes teddyFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    @keyframes teddyFloatCenter {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(-12px); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(25px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes popText {
+      0% { opacity: 0; transform: scale(0.7); }
+      75% { opacity: 1; transform: scale(1.08); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 0.8; }
+      50% { transform: scale(1.1); opacity: 1; }
+    }
+
+    @keyframes buttonBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      40% { transform: scale(1.04); }
+      70% { transform: scale(0.98); }
+    }
+
+    @keyframes heartAppear {
+      from {
+        opacity: 0;
+        transform: scale(0) rotate(-25deg);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) rotate(0);
+      }
+    }
+
+    @keyframes glow {
+      from { filter: brightness(1); }
+      to { filter: brightness(1.25); }
+    }
+
+    @keyframes floatUp {
+      0% { opacity: 0; transform: translateY(45px) scale(0.8); }
+      45% { opacity: 1; }
+      100% { opacity: 0; transform: translateY(-90px) scale(1.2); }
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-40px) rotate(0deg);
+        opacity: 0;
+      }
+      15% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(105vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    @media (max-height: 760px) {
+      .bear1 {
+        width: 230px;
+        margin-top: 5px;
+      }
+
+      .title {
+        font-size: 33px;
+      }
+
+      .title span {
+        font-size: 43px;
+      }
+
+      .subtitle {
+        margin-top: 14px;
+        font-size: 18px;
+      }
+
+      .next-btn {
+        margin-top: 16px;
+      }
+
+      .heart-box {
+        margin-top: 15px;
+        transform: scale(0.88);
+      }
+
+      .two-bears {
+        top: 335px;
+        width: 240px;
+        height: 240px;
+      }
+
+      .love-text {
+        top: 585px;
+        font-size: 38px;
+      }
+
+      .back-btn {
+        bottom: 24px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="phone">
+
+    <section class="slide active" id="slide1">
+      <div class="sparkle" style="left:13%; top:8%;">✦</div>
+      <div class="sparkle" style="left:82%; top:14%;">✧</div>
+      <div class="sparkle" style="left:70%; top:82%;">✦</div>
+      <div class="bg-heart" style="left:8%; top:34%;">♡</div>
+      <div class="bg-heart" style="left:82%; top:31%;">♡</div>
+      <div class="bg-heart" style="left:13%; top:78%;">❤</div>
+      <div class="bg-heart" style="left:88%; top:72%;">❤</div>
+
+      <img src="./bear1.png" class="bear1" alt="cute bear">
+
+      <h1 class="title">I miss you <span>so much</span></h1>
+
+      <p class="subtitle">
+        Every second without you<br>
+        feels too long...
+      </p>
+
+      <div class="cute-line">─ ♡ ─</div>
+
+      <button class="next-btn" onclick="nextSlide()">anddd... ♡</button>
+    </section>
+
+    <section class="slide" id="slide2">
+      <div class="sparkle" style="left:12%; top:10%;">✦</div>
+      <div class="sparkle" style="left:86%; top:9%;">✧</div>
+      <div class="sparkle" style="left:79%; top:55%;">✦</div>
+      <div class="sparkle" style="left:18%; top:72%;">✧</div>
+      <div class="bg-heart" style="left:8%; top:63%;">♡</div>
+      <div class="bg-heart" style="left:88%; top:42%;">❤</div>
+
+      <div class="heart-box" id="heart"></div>
+
+      <img src="./two-bears.png" class="two-bears" alt="two cute bears">
+
+      <div class="love-text">I Love You</div>
+
+      <button class="back-btn" onclick="goBack()">← Back</button>
+    </section>
+
+  </div>
+
+  <script>
+    function nextSlide() {
+      document.getElementById("slide1").classList.remove("active");
+      document.getElementById("slide2").classList.add("active");
+      createHeart();
+      createFallingHearts();
+    }
+
+    function goBack() {
+      document.getElementById("slide2").classList.remove("active");
+      document.getElementById("slide1").classList.add("active");
+    }
+
+    function createHeart() {
+      const heart = document.getElementById("heart");
+      heart.innerHTML = "";
+
+      const rows = [
+        "0011100011100",
+        "0111110111110",
+        "1111111111111",
+        "1111111111111",
+        "1111111111111",
+        "0111111111110",
+        "0011111111100",
+        "0001111111000",
+        "0000111110000",
+        "0000011100000",
+        "0000001000000"
+      ];
+
+      let delay = 0;
+
+      rows.forEach((row, y) => {
+        [...row].forEach((cell, x) => {
+          if (cell === "1") {
+            const dot = document.createElement("span");
+            dot.className = "heart-dot";
+            dot.innerHTML = "❤";
+            dot.style.left = x * 24 + "px";
+            dot.style.top = y * 22 + "px";
+            dot.style.animationDelay = delay + "s";
+            heart.appendChild(dot);
+            delay += 0.018;
+          }
+        });
+      });
+    }
+
+    function createFallingHearts() {
+      const slide2 = document.getElementById("slide2");
+
+      document.querySelectorAll(".falling").forEach(item => item.remove());
+
+      for (let i = 0; i < 18; i++) {
+        const heart = document.createElement("div");
+        heart.className = "falling";
+        heart.innerHTML = Math.random() > 0.5 ? "❤" : "♡";
+        heart.style.left = Math.random() * 100 + "%";
+        heart.style.animationDuration = 4 + Math.random() * 4 + "s";
+        heart.style.animationDelay = Math.random() * 2 + "s";
+        heart.style.fontSize = 14 + Math.random() * 12 + "px";
+        slide2.appendChild(heart);
+      }
+    }
+  </script>
+
+</body>
+</html>
